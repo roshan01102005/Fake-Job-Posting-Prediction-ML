@@ -353,3 +353,13 @@ This project is for educational and research purposes.
 ## 👨‍💻 Author
 
 Developed as a Final Year AI/ML Project.
+
+
+________________________________________
+
+ cd Fake-Job-Posting-Prediction-main
+
+ dir
+
+
+python app.py
