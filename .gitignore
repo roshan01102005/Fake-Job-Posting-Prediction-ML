@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environments
+.env
+venv/
+
+# Model files (large binaries)
+*.h5
+*.tflite
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Tokenizer pickles
+tokenizer.pkl
