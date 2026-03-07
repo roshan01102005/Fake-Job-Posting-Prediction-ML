@@ -245,37 +245,6 @@ Telegram: @techstartup_hire. Immediate requirement.
 
 ---
 
-**Example 3 – Ambiguous Telecaller Post**
-```
-Telecaller required for an insurance company.
-Work from home option available. Freshers are encouraged to apply.
-Earn incentives on every successful call. Urgent requirement.
-No experience necessary – full training will be provided.
-Call or WhatsApp us for details.
-```
-
----
-
-**Example 4 – Suspicious Sales Job**
-```
-Field sales executive needed for FMCG company.
-Work in your area – flexible timings, work from home also possible.
-Earn weekly incentives. Immediate joining for selected candidates.
-Basic qualification required. Contact us urgently as positions are limited.
-WhatsApp your CV to apply.
-```
-
----
-
-**Example 5 – Vague Content Writing Role**
-```
-Content writers needed for a media company. Work from home.
-No experience required – freshers preferred. Earn ₹12,000–₹20,000/month.
-Flexible hours. Urgent openings. Apply today.
-Contact recruiter on WhatsApp for interview scheduling.
-```
-
----
 
 ### 🟢 Legitimate Examples
 
