@@ -1,136 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Poster Defender – AI Fraud Detection</title>
-    <meta name="description" content="AI-powered fake job posting detection using deep learning LSTM model.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@700;900&display=swap"
-        rel="stylesheet">
+    <title>Job Poster Defender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
+    <div class="container">
+        <h1 class="title">JOB POSTER DEFENDER</h1>
+        <p class="subtitle">AI-Powered Socialmedia Job Poster Detection System</p>
+        
+        <form action="/predict" method="post" id="analysisForm">
+            <textarea id="jobTextarea" name="combined_text" required>{{ combined_text if combined_text else '' }}</textarea>
+            <button type="submit" class="analyze-btn">Analyze Content</button>
+        </form>
 
-    <!-- ── Animated floating particles ── -->
-    <div class="particles" id="particles"></div>
-
-    <!-- ── Animated SVG Wave ── -->
-    <svg class="wave-canvas" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#7b2fff" stop-opacity="0" />
-                <stop offset="30%" stop-color="#c77dff" stop-opacity="0.8" />
-                <stop offset="60%" stop-color="#e040fb" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#7b2fff" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#e040fb" stop-opacity="0" />
-                <stop offset="40%" stop-color="#7b2fff" stop-opacity="0.6" />
-                <stop offset="100%" stop-color="#c77dff" stop-opacity="0" />
-            </linearGradient>
-            <filter id="blur1">
-                <feGaussianBlur stdDeviation="4" />
-            </filter>
-        </defs>
-        <!-- Wave 1 - large glow -->
-        <path id="wave1" fill="none" stroke="url(#waveGrad1)" stroke-width="3" filter="url(#blur1)"
-            d="M0,160 C200,80 400,240 600,160 C800,80 1000,240 1200,160 C1300,120 1380,100 1440,160" />
-        <!-- Wave 2 - thin crisp -->
-        <path id="wave2" fill="none" stroke="url(#waveGrad1)" stroke-width="1.5"
-            d="M0,160 C200,80 400,240 600,160 C800,80 1000,240 1200,160 C1300,120 1380,100 1440,160" />
-        <!-- Wave 3 - secondary -->
-        <path id="wave3" fill="none" stroke="url(#waveGrad2)" stroke-width="2" filter="url(#blur1)"
-            d="M0,200 C180,140 360,260 540,200 C720,140 900,260 1080,200 C1260,140 1380,180 1440,200" />
-        <!-- Wave 4 - fill glow at bottom -->
-        <path id="wave4" fill="rgba(123,47,255,0.04)"
-            d="M0,240 C200,180 400,300 600,240 C800,180 1000,300 1440,240 L1440,320 L0,320 Z" />
-    </svg>
-
-    <!-- ══════════════════════════════════════════════════════ -->
-    <div class="page-wrapper">
-
-        <!-- ── HERO ── -->
-        <section class="hero">
-            <div class="hero-badge">🔍 AI-Powered Detection</div>
-            <h1 class="hero-title">JOB POSTER<br>DEFENDER</h1>
-            <p class="hero-subtitle">
-                Paste any job description and our LSTM model will analyze it for fraud indicators in seconds.
-            </p>
-        </section>
-
-        <!-- ── MAIN INPUT CARD ── -->
-        <main class="main-section">
-            <div class="glass-card">
-                <form action="/predict" method="post" id="analysisForm">
-                    <label class="form-label" for="jobTextarea">⚡ Job Description</label>
-                    <div class="input-wrapper">
-                        <textarea id="jobTextarea" name="combined_text"
-                            placeholder="Paste job description here… e.g. title, company, location, requirements, how to apply."
-                            required oninput="updateCounter(this)"></textarea>
-                        <span class="char-counter" id="charCount">0 chars</span>
-                    </div>
-
-                    <button type="submit" class="analyze-btn" id="analyzeBtn">
-                        <span><span class="btn-icon">🛡️</span>Analyze Content</span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- ── RESULT ── -->
-            {% if prediction %}
-            <div class="result-section" id="resultSection">
-
-                {% if "Fraudulent" in prediction %}
-                <div class="result-card fraudulent">
-                    <div class="result-icon">🚨</div>
-                    <div class="result-label">FRAUDULENT JOB</div>
-                    <div class="result-score">{{ prediction }}</div>
-                </div>
-                {% elif "Suspicious" in prediction %}
-                <div class="result-card suspicious">
-                    <div class="result-icon">⚠️</div>
-                    <div class="result-label">SUSPICIOUS</div>
-                    <div class="result-score">{{ prediction }}</div>
-                </div>
-                {% else %}
-                <div class="result-card legitimate">
-                    <div class="result-icon">✅</div>
-                    <div class="result-label">LEGITIMATE JOB</div>
-                    <div class="result-score">{{ prediction }}</div>
-                </div>
-                {% endif %}
-
-                {% if reasons and reasons|length > 0 %}
-                <div class="reasons-card">
-                    <h4>🔎 Fraud Indicators Detected</h4>
-                    <ul>
-                        {% for reason in reasons %}
-                        <li>{{ reason }}</li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                {% endif %}
-
-            </div>
+        {% if prediction %}
+        <div class="result-section">
+            <h2 class="result-label {{ 'fraudulent' if 'Fraudulent' in prediction else 'suspicious' if 'Suspicious' in prediction else 'legitimate' }}">{{ prediction }}</h2>
+            {% if reasons and reasons|length > 0 %}
+            <ul class="reasons-list">
+                {% for reason in reasons %}
+                <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
             {% endif %}
-        </main>
+        </div>
+        {% endif %}
 
-        <!-- ── EXAMPLES ── -->
-        <p class="section-title">— Try These Examples —</p>
-        <div class="examples-grid">
-
-            <!-- Legit -->
+        <div class="examples-container">
             <div class="example-card">
-                <div class="card-header">
-                    <div class="card-dot legit-dot"></div>
-                    <h3 class="legit-title">Legitimate Example</h3>
-                </div>
-                <textarea readonly id="legitText">Title: Software Engineer
+                <h3>Legitimate Example</h3>
+                <textarea id="legitText" readonly>Title: Software Engineer
 Company: Goldman Sachs
 Location: Bengaluru, India
 Description: Develop scalable software, architect low-latency infrastructure, and work with modern distributed systems.
@@ -139,16 +42,12 @@ Requirements:
 - Strong problem-solving skills
 - Experience with programming languages
 How to Apply: Apply through the official careers page</textarea>
-                <button class="copy-button" onclick="copyText('legitText', this)">📋 Copy Text</button>
+                <button type="button" class="copy-btn" onclick="copyText('legitText', this)">Copy Text</button>
             </div>
 
-            <!-- Suspicious -->
             <div class="example-card">
-                <div class="card-header">
-                    <div class="card-dot suspicious-dot"></div>
-                    <h3 class="suspicious-title">Suspicious Example</h3>
-                </div>
-                <textarea readonly id="suspiciousText">Title: Digital Marketing Executive
+                <h3>Suspicious Example</h3>
+                <textarea id="suspiciousText" readonly>Title: Digital Marketing Executive
 Company: Sky High Enterprises
 Location: Remote
 Description: We are looking for a remote digital marketing executive.
@@ -156,108 +55,32 @@ No prior experience needed – training will be provided.
 Work from home and earn up to ₹40,000 per month.
 Send your resume on WhatsApp to get shortlisted.
 Candidates will be contacted within 24 hours</textarea>
-                <button class="copy-button" onclick="copyText('suspiciousText', this)">📋 Copy Text</button>
+                <button type="button" class="copy-btn" onclick="copyText('suspiciousText', this)">Copy Text</button>
             </div>
 
-            <!-- Fraud -->
             <div class="example-card">
-                <div class="card-header">
-                    <div class="card-dot fraud-dot"></div>
-                    <h3 class="fraud-title">Fraudulent Example</h3>
-                </div>
-                <textarea readonly id="fraudText">Title: Junior Developer – Immediate Hiring
+                <h3>Fraudulent Example</h3>
+                <textarea id="fraudText" readonly>Title: Junior Developer – Immediate Hiring
 Company: Future AI Solutions
 Location: Remote
 Description: Work from home and earn high income weekly. No experience required. Urgent! Only 5 slots left.
 Requirements:
 - Basic computer knowledge
 How to Apply: Refundable registration fee required. WhatsApp us now!</textarea>
-                <button class="copy-button" onclick="copyText('fraudText', this)">📋 Copy Text</button>
+                <button type="button" class="copy-btn" onclick="copyText('fraudText', this)">Copy Text</button>
             </div>
-
         </div>
-
-        <footer>© 2025 Job Poster Defender &nbsp;·&nbsp; AI Fraud Detection System</footer>
     </div>
 
-    <!-- ══════════════════════════════════════════════════════ -->
     <script>
-        /* ── Character counter ── */
-        function updateCounter(el) {
-            document.getElementById('charCount').textContent = el.value.length + ' chars';
-        }
-
-        /* ── Copy button ── */
         function copyText(id, btn) {
             const text = document.getElementById(id).value;
             navigator.clipboard.writeText(text).then(() => {
-                btn.textContent = '✅ Copied!';
-                setTimeout(() => btn.textContent = '📋 Copy Text', 2000);
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = originalText, 2000);
             });
-        }
-
-        /* ── Animated Particles ── */
-        (function spawnParticles() {
-            const container = document.getElementById('particles');
-            const colors = ['#7b2fff', '#c77dff', '#e040fb', '#a855f7'];
-            for (let i = 0; i < 30; i++) {
-                const p = document.createElement('div');
-                p.className = 'particle';
-                const size = Math.random() * 5 + 2;
-                p.style.cssText = `
-            width:${size}px; height:${size}px;
-            left:${Math.random() * 100}%;
-            bottom:${Math.random() * 30}%;
-            background:${colors[Math.floor(Math.random() * colors.length)]};
-            animation-delay:${Math.random() * 8}s;
-            animation-duration:${6 + Math.random() * 8}s;
-            box-shadow: 0 0 ${size * 3}px ${colors[Math.floor(Math.random() * colors.length)]};
-        `;
-                container.appendChild(p);
-            }
-        })();
-
-        /* ── Animated SVG Waves ── */
-        (function animateWaves() {
-            let t = 0;
-            function frame() {
-                t += 0.006;
-                const w1 = document.getElementById('wave1');
-                const w2 = document.getElementById('wave2');
-                const w3 = document.getElementById('wave3');
-                const w4 = document.getElementById('wave4');
-                if (!w1) return;
-
-                const A = 70, B = 50;
-                const s = Math.sin, c = Math.cos;
-
-                const path1 = `M0,${160 + A * s(t)} C240,${160 - A * s(t + 1)} 480,${160 + A * s(t + 2)} 720,${160 + B * c(t)} C960,${160 - B * c(t + 1)} 1200,${160 + A * s(t + 2)} 1440,${160 + A * s(t + 0.5)}`;
-                const path2 = `M0,${190 + B * c(t + 0.5)} C200,${190 - B * s(t)} 400,${190 + B * c(t + 1.5)} 600,${190 + A * s(t + 0.5)} C800,${190 - A * s(t + 1)} 1100,${190 + B * c(t + 2)} 1440,${190 + B * s(t)}`;
-                const fill = `M0,${220 + 30 * s(t + 1)} C200,${220 - 30 * c(t)} 400,${220 + 30 * s(t + 2)} 720,${220 + 40 * c(t + 0.5)} C1000,${220 - 30 * s(t + 1)} 1200,${220 + 25 * c(t + 1.5)} 1440,${220 + 30 * s(t)} L1440,320 L0,320 Z`;
-
-                w1.setAttribute('d', path1);
-                w2.setAttribute('d', path1);
-                w3.setAttribute('d', path2);
-                w4.setAttribute('d', fill);
-                requestAnimationFrame(frame);
-            }
-            frame();
-        })();
-
-        /* ── Button loading state ── */
-        document.getElementById('analysisForm').addEventListener('submit', function () {
-            const btn = document.getElementById('analyzeBtn');
-            btn.querySelector('span').innerHTML = '<span class="btn-icon">⏳</span>Analyzing…';
-            btn.disabled = true;
-            btn.style.opacity = '0.75';
-        });
-
-        /* ── Auto-scroll to result ── */
-        const resultSection = document.getElementById('resultSection');
-        if (resultSection) {
-            setTimeout(() => resultSection.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
         }
     </script>
 </body>
-
 </html>

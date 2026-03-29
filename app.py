@@ -152,7 +152,8 @@ def predict():
     return render_template(
         "index.html",
         prediction=result_text,
-        reasons=reasons
+        reasons=reasons,
+        combined_text=combined_text
     )
 
 

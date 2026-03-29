@@ -79,12 +79,11 @@ Fake-Job-Posting-Prediction-main/
 ## Installation & Setup
 
 ### Prerequisites
-- Python 3.8 or above
-- pip
+- **[Python 3.8 or above](https://www.python.org/downloads/)** (Download from the official site. Make sure to check the box "Add Python to PATH" during installation)
+- `pip` (This is included automatically when you install Python)
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/roshanofficial001-jpg/Fake-Job-Posting-Detection.git
 cd Fake-Job-Posting-Detection
 ```
 
@@ -326,9 +325,8 @@ Developed as a Final Year AI/ML Project.
 
 ________________________________________
 
- cd Fake-Job-Posting-Prediction-main
 
- dir
+cd "d:\ROSHAN\PROJECT\CLIENT pro\Job Poster Defender\Fake-Job-Posting-Prediction-main"
 
 
 python app.py
